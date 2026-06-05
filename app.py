@@ -1,3 +1,4 @@
+print("APP FILE IS RUNNING")
 from flask import Flask, render_template, request
 import pickle
 import numpy as np
@@ -48,5 +49,8 @@ def recommend():
         temp_df = books[books['Book-Title'] == title]
         data.append([title, temp_df['Book-Author'].iloc[0], temp_df['Image-URL-M'].iloc[0]])
 
-    return render_template('recommend.html', data=data)
+        return render_template('recommend.html', data=data)
 
+
+if __name__ == "__main__":
+    app.run(debug=True)
